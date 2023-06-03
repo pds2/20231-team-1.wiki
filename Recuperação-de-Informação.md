@@ -2,4 +2,6 @@
 
 ## TF-IDF
 
+## BM25
+
 # Modelo Vetorial
