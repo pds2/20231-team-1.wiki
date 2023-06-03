@@ -33,4 +33,14 @@ o que pode ser interpretado como a frequência do termo $t$ no documento $d$ mul
 
 ## BM25
 
+O *BM25* é uma extensão do *TF-IDF* que procura melhorar como o modelo lida com a *saturação de termos* (a ideia que a partir de certo número de aparições, o aumento na relevância do documento deveria diminuir) e com o *tamanho dos documentos* (quanto menor o documento, mais cada aparição do termo deve impactar na sua relevância).
+
+Tendo $k_1$ como o parâmetro que controla a curva da saturação dos termos e $b$ o parâmetro que controla a normalização dos documentos, temos que a pontuação *BM25* pode ser calculada como:
+
+$$
+bm25(t, d) = \frac{(k_1 + 1) \cdot tf(t, d)}{k_1 \cdot ((1 - b) + b \cdot (l_d/l_{avg})) + tf(t, d)} \cdot idf(t)
+$$
+
+onde $l_d$ é o tamanho do documento $d$ e $l_{avg}$ é o tamanho médio de documento da coleção.
+
 # Modelo Vetorial
