@@ -44,3 +44,7 @@ $$
 onde $l_d$ é o tamanho do documento $d$ e $l_{avg}$ é o tamanho médio de documento da coleção.
 
 # Modelo Vetorial
+
+No modelo vetorial, cada documento e cada pesquisa/busca são representados por vetores. Cada entrada do vetor corresponde a um termo diferente. A definição de termo depende da aplicação, podendo ser palavras, palavras chaves ou frases. Se um termo ocorre em um documento, o valor da entrada correspondente é positiva. Esses valores também são chamados de pesos e são calculados  através de modelos como o **TF-IDF** e o **BM25**.
+
+O ranqueamento de relevância dos documentos em relação a uma busca podem ser calculados através do ângulo entre esses vetores. Quanto menor o ângulo entre o vetor de um documento e o da busca, mais relevante aquele documento é. Como os vetores são compostos apenas por valores não negativos, todos estão no "primeiro quadrante". Logo, podemos usar o cosseno do ângulo entre os vetores como uma medida da proximidade entre os vetores: quanto maior o cosseno, menor o ângulo e, consequentemente, mais próximos eles estão.
