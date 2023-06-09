@@ -1,6 +1,8 @@
 # Métodos de Recuperação baseados em termos (_Term-based Retrieval Methods_)
 
-## TF-IDF
+## Modelos de Ponderação
+
+### TF-IDF
 
 Dado que $f_{t,d}$ representa o número de aparições do termo $t$ no documento $d$, temos que a fórmula da frequência do termo (_TF_) pode ser definida como:
 
@@ -31,7 +33,7 @@ $$
 
 o que pode ser interpretado como a frequência do termo $t$ no documento $d$ multiplicado pelo peso de relevância do termo, que seria o inverso da frequência com a qual ele aparece em documentos. 
 
-## BM25
+### BM25
 
 O *BM25* é uma extensão do *TF-IDF* que procura melhorar como o modelo lida com a *saturação de termos* (a ideia que a partir de certo número de aparições, o aumento na relevância do documento deveria diminuir) e com o *tamanho dos documentos* (quanto menor o documento, mais cada aparição do termo deve impactar na sua relevância).
 
@@ -43,7 +45,9 @@ $$
 
 onde $l_d$ é o tamanho do documento $d$ e $l_{avg}$ é o tamanho médio de documento da coleção.
 
-# Modelo Vetorial
+## Modelos de ranqueamento
+
+### Modelo Vetorial
 
 No modelo vetorial, cada documento e cada pesquisa/busca são representados por vetores. Cada entrada do vetor corresponde a um termo diferente. A definição de termo depende da aplicação, podendo ser palavras, palavras chaves ou frases. Se um termo ocorre em um documento, o valor da entrada correspondente é positiva. Esses valores também são chamados de pesos e são calculados  através de modelos como o **TF-IDF** e o **BM25**.
 
@@ -53,7 +57,7 @@ $$
 
 O ranqueamento de relevância dos documentos em relação a uma busca podem ser calculados através do ângulo entre esses vetores. Quanto menor o ângulo entre o vetor de um documento e o da busca, mais relevante aquele documento é. Como os vetores são compostos apenas por valores não negativos, todos estão no "primeiro quadrante". Logo, podemos usar o cosseno do ângulo entre os vetores como uma medida da proximidade entre os vetores: quanto maior o cosseno, menor o ângulo e, consequentemente, mais próximos eles estão.
 
-# LSA/LSI
+### LSA/LSI
 
 O modelo LSA/LSI pode ser entendido como uma extensão do modelo vetorial clássico. O ranqueamento de relevância dos documentos é calculado da mesma forma (ângulo entre os vetores da busca e do documento). Entretanto, os vetores utilizados não são os mesmos do modelo vetorial.
 
