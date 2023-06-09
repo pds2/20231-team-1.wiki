@@ -72,7 +72,7 @@ w(t_m, d_1) & w(t_m, d_2) & \ldots & w(t_m, d_n)
 \end{bmatrix}
 $$
 
-Até esse momento, temos uma matriz na qual as colunas são os vetores que temos no modelo vetorial clássico. O diferencial é que, com o objetivo de capturar melhor a semelhança entre os termos, substituímos essa matriz $X$ por sua aproximação de posto baixo (_low rank approximation_) $X_k$, onde $k$ é o rank da matriz reduzida (e a dimensão do espaço vetorial que ela representa). A ideia é que vetores que tem semelhança semântica (falam dos mesmos assuntos), mas não são similares no espaço vetorial inicial (pois usam palavras diferentes) são transferidos para um espaço vetorial reduzido onde sua proximidade é maior.
+Até esse momento, temos uma matriz na qual as colunas são os vetores que temos no modelo vetorial clássico. O diferencial é que, com o objetivo de capturar melhor a semelhança entre os termos, substituímos essa matriz $X$ por sua aproximação de posto baixo (_low rank approximation_) $X_k$, onde $k$ é o rank da matriz reduzida (e a dimensão do espaço vetorial que ela representa). As dimensões nesse novo espaço vetorial não correspondem mais a um único termo, mas a uma "mistura" de termos semelhantes. A ideia é que vetores que tem semelhança semântica (falam dos mesmos assuntos), mas não são próximos no espaço vetorial inicial (pois usam palavras diferentes) são transferidos para esse espaço vetorial reduzido onde sua proximidade é maior.
 
 $$
 X_k = T_k \Sigma_k D_k^T
