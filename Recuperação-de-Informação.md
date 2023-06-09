@@ -70,7 +70,7 @@ $$
 X_k = T_k \Sigma_k D_k^T
 $$
 
-Nessa fatoração, temos que cada $d_j = T_k \Sigma_k \hat{d_j} \then \hat{d_j} = \Sigma_k^{-1} T_k^T d_j$. Portanto, para compararmos um vetor de busca $q$ no espaço vetorial inicial com os vetores dos documentos no espaço reduzido, precisamos fazer estas mesmas transformações lineares nele:
+Nessa fatoração, temos que cada $d_j = T_k \Sigma_k \hat{d_j} \rightarrow \hat{d_j} = \Sigma_k^{-1} T_k^T d_j$. Portanto, para compararmos um vetor de busca $q$ no espaço vetorial inicial com os vetores dos documentos no espaço reduzido, precisamos fazer estas mesmas transformações lineares nele:
 
 $$
 \hat{q} = \Sigma_k^{-1} T_k^T q
