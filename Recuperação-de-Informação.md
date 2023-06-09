@@ -51,4 +51,29 @@ O ranqueamento de relevância dos documentos em relação a uma busca podem ser 
 
 # TODO LSA/LSI
 
-https://en.wikipedia.org/wiki/Latent_semantic_analysis
+O modelo LSA/LSI pode ser entendido como uma extensão do modelo vetorial clássico. O ranqueamento de relevância dos documentos é calculado da mesma forma (ângulo entre os vetores da busca e do documento). Entretanto, os vetores utilizados não são os mesmos do modelo vetorial.
+
+No modelo LSA/LSI, ao invés de calcularmos vetores para cada documento com uma entrada por termo, calculamos a chamada matriz termo-documento (_document-term matrix_) $X$, onde cada linha representa um documento e cada coluna representa um termo, com os valores $X_{i,j}$ tendo como valor o peso do termo $i$ no documento $j$:
+
+$$
+X = \begin{bmatrix} 
+w(t_1, d_1) & w(t_1, d_2) & \ldots & w(t_1, d_n) \\
+w(t_2, d_1) & w(t_2, d_2) & \ldots & w(t_2, d_n) \\
+\vdots      & \vdots      & \ddots & \vdots      \\
+w(t_m, d_1) & w(t_m, d_2) & \ldots & w(t_m, d_n)
+\end{bmatrix}
+$$
+
+Até esse momento, temos uma matriz na qual as colunas são os vetores que temos no modelo vetorial clássico. O diferencial é que, com o objetivo de capturar melhor a semelhança entre os termos, substituímos essa matriz $X$ por sua aproximação de posto baixo (_low rank approximation_) $X_k$, onde $k$ é o rank da matriz reduzida (e a dimensão do espaço vetorial que ela representa). A ideia é que vetores que tem semelhança semântica (falam dos mesmos assuntos), mas não são similares no espaço vetorial inicial (pois usam palavras diferentes) são transferidos para um espaço vetorial reduzido onde sua proximidade é maior.
+
+$$
+X_k = T_k \Sigma_k D_k^T
+$$
+
+Nessa fatoração, temos que cada $d_j = T_k \Sigma_k \hat{d_j} \then \hat{d_j} = \Sigma_k^{-1} T_k^T d_j$. Portanto, para compararmos um vetor de busca $q$ no espaço vetorial inicial com os vetores dos documentos no espaço reduzido, precisamos fazer estas mesmas transformações lineares nele:
+
+$$
+\hat{q} = \Sigma_k^{-1} T_k^T q
+$$
+
+Por fim, basta compararmos os ângulos de $\hat{q}$ com os vetores de documentos $\hat{d_j}$ e teremos um ranqueamento de relevância.
