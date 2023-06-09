@@ -49,7 +49,7 @@ No modelo vetorial, cada documento e cada pesquisa/busca são representados por 
 
 O ranqueamento de relevância dos documentos em relação a uma busca podem ser calculados através do ângulo entre esses vetores. Quanto menor o ângulo entre o vetor de um documento e o da busca, mais relevante aquele documento é. Como os vetores são compostos apenas por valores não negativos, todos estão no "primeiro quadrante". Logo, podemos usar o cosseno do ângulo entre os vetores como uma medida da proximidade entre os vetores: quanto maior o cosseno, menor o ângulo e, consequentemente, mais próximos eles estão.
 
-# TODO LSA/LSI
+# LSA/LSI
 
 O modelo LSA/LSI pode ser entendido como uma extensão do modelo vetorial clássico. O ranqueamento de relevância dos documentos é calculado da mesma forma (ângulo entre os vetores da busca e do documento). Entretanto, os vetores utilizados não são os mesmos do modelo vetorial.
 
