@@ -61,7 +61,7 @@ O ranqueamento de relevância dos documentos em relação a uma busca podem ser 
 
 O modelo LSA/LSI pode ser entendido como uma extensão do modelo vetorial clássico. O ranqueamento de relevância dos documentos é calculado da mesma forma (ângulo entre os vetores da busca e do documento). Entretanto, os vetores utilizados não são os mesmos do modelo vetorial.
 
-No modelo LSA/LSI, ao invés de calcularmos vetores para cada documento com uma entrada por termo, calculamos a chamada matriz termo-documento (_document-term matrix_) $X$, onde cada linha representa um documento e cada coluna representa um termo, com os valores $X_{i,j}$ tendo como valor o peso do termo $i$ no documento $j$:
+No modelo LSA/LSI, ao invés de calcularmos vetores para cada documento com uma entrada por termo, calculamos a chamada matriz termo-documento (_document-term matrix_) $X$, onde cada linha representa um termo e cada coluna representa um documento, com os valores $X_{i,j}$ tendo como valor o peso do termo $i$ no documento $j$:
 
 $$
 X = \begin{bmatrix} 
