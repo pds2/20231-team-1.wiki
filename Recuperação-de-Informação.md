@@ -45,6 +45,12 @@ $$
 
 onde $l_d$ é o tamanho do documento $d$ e $l_{avg}$ é o tamanho médio de documento da coleção.
 
+Uma variação da fórmula de IDF comumente usada para o BM25 é a seguir:
+
+$$
+idf(t)=ln(\frac{N-df(t)+0.5}{df(t)+0.5}+1)
+$$
+
 ## Modelos de ranqueamento
 
 ### Modelo Vetorial
