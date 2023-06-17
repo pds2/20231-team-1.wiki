@@ -90,4 +90,8 @@ $$
 \hat{q} = \Sigma_k^{-1} T_k^T q
 $$
 
-Por fim, basta compararmos os ângulos de $\hat{q}$ com os vetores de documentos $\hat{d_j}$ e teremos um ranqueamento de relevância.
+Por fim, basta compararmos os ângulos de $\hat{q}$ com os vetores de documentos $\hat{d_j}$, ambos previamente multiplicados à esquerda por $\Sigma_k$ para escalar as entradas de acordo com os valores singulares, e teremos um ranqueamento de relevância.
+
+$$
+relevancia(d_j, q) = cos(\hat{q} \Sigma_k, \hat{d_j} \Sigma_k)
+$$
